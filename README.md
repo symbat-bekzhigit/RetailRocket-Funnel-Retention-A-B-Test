@@ -120,12 +120,7 @@ Full metric definitions, cleaning audits, statistical tables, confidence interva
 │   ├── raw/                          # events.csv
 │   └── retailrocket.duckdb           # Local DuckDB database
 ├── sql/                              # Standalone copies of final SQL queries
-│   ├── 01_clean.sql
-│   ├── 02_sessions.sql
-│   ├── 03_conversion_funnel.sql
-│   ├── 04_browse_depth.sql
-│   ├── 05_retention_cohorts.sql
-│   ├── 06_first_session_retention.sql
+│   ├── 00_load.sql
 │   └── 08_dashboard_exports.sql
 ├── notebooks/
 │   ├── 01_eda_data_cleaning.ipynb

@@ -60,20 +60,6 @@ Compared visitors who added to cart in Session 1 against those who did not using
 Used the baseline View to Add to Cart conversion rate and average daily viewing traffic to size a 50/50 experiment for a 10% relative lift.
 
 
-## Key Metrics
-
-| Metric | Value | Scope |
-| :--- | ---: | :--- |
-| Product View Visitors | 1,404,062 | Closed funnel (139 day window) |
-| Add to Cart Visitors | 34,311 | Closed funnel (139 day window) |
-| Purchase Visitors | 10,152 | Closed funnel (139 day window) |
-| View to Add to Cart Conversion Rate | 2.44% | 97.56% drop off |
-| Add to Cart to Purchase Conversion Rate | 29.59% | 70.41% drop off |
-| View to Purchase Conversion Rate | 0.72% | End to end closed funnel |
-| Days 1 to 7 Return Rate | 5.84% | 78,630 of 1,346,360 eligible visitors |
-| Week 1 Cohort Retention | 3.27% | 18 full Monday to Sunday cohorts |
-| Week 4 Cohort Retention | 0.97% | 15 full Monday to Sunday cohorts |
-
 ## Key Insights
 
 Metric definitions live in Methodology above; full breakdowns, tests, and model results are in [docs/analysis_details.md](docs/analysis_details.md).
@@ -101,6 +87,20 @@ The four view Tableau Public dashboard brings together the core funnel, pre cart
 
 ![Dashboard Overview](docs/dashboard_overview.png)
 
+## Key Metrics
+
+| Metric | Value | Scope |
+| :--- | ---: | :--- |
+| Product View Visitors | 1,404,062 | Closed funnel (139 day window) |
+| Add to Cart Visitors | 34,311 | Closed funnel (139 day window) |
+| Purchase Visitors | 10,152 | Closed funnel (139 day window) |
+| View to Add to Cart Conversion Rate | 2.44% | 97.56% drop off |
+| Add to Cart to Purchase Conversion Rate | 29.59% | 70.41% drop off |
+| View to Purchase Conversion Rate | 0.72% | End to end closed funnel |
+| Days 1 to 7 Return Rate | 5.84% | 78,630 of 1,346,360 eligible visitors |
+| Week 1 Cohort Retention | 3.27% | 18 full Monday to Sunday cohorts |
+| Week 4 Cohort Retention | 0.97% | 15 full Monday to Sunday cohorts |
+
 ## Documentation
 
 Full metric definitions, cleaning audits, statistical tables, confidence intervals, edge case checks, and database table lineage are documented in [docs/analysis_details.md](docs/analysis_details.md).
@@ -113,7 +113,6 @@ Full metric definitions, cleaning audits, statistical tables, confidence interva
 - **Anonymous IDs:** Tracks hashed visitor IDs (not verified people) with no history before May 3.
 - **Associations, not causation:** Observed links do not prove cause; an A/B test is needed to confirm lift.
 
-    
 ## Repository Structure
 
 ```text

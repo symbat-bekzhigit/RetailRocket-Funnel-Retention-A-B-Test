@@ -19,22 +19,6 @@ The main objectice is to pinpoint where visitors leave without buying, identify 
 * Which first session actions are most strongly linked to returning on Days 1 to 7?
 * How large an A/B test is needed to validate the main product recommendation?
 
-    
-## Dataset
-
-This project uses the [RetailRocket recommender system](https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset) from Kaggle, covering historical e-commerce interactions from **2015-05-03** to **2015-09-18** UTC (2,756,101 raw events across 1,407,580 anonymous visitors; 2015-09-17 is the last full UTC day).
-
-The analysis focuses on `events.csv` and three event types:
-* **Product View:** Viewing a product page.
-* **Add to Cart:** Adding a product to the shopping cart.
-* **Purchase:** Completing a transaction.
-
-
-## Tools & Technologies
-
-* **SQL (DuckDB):** Data cleaning, deduplication, outlier filtering, 30 minute sessionization, funnel construction, browse depth counting, and cohort retention tables.
-* **Python (`pandas`, `numpy`, `statsmodels`, `matplotlib`, `seaborn`):** Wilson confidence intervals, two proportion z test, multivariable logistic regression, exploratory visuals, and A/B test sample size calculations.
-* **Tableau Public:** Dashboard and executive summary visualization.
 
 ## Methodology
 
@@ -45,19 +29,19 @@ Removed 460 exact duplicate rows and excluded 117 high volume outlier visitors (
 Grouped each visitor's events into 1,756,910 sessions using a 30 minute inactivity gap (a gap longer than 30 minutes starts a new session).
 
 #### 3. Visitor Conversion Funnel
-Built a unique visitor closed funnel across the 139 day window so each stage counts only visitors who completed every prior stage (View, then View and Add to Cart, then all three). Measured View to Add to Cart, Add to Cart to Purchase, and View to Purchase conversion rates.
+Built a unique visitor closed funnel across the 139 day window so each stage counts only visitors who completed every prior stage anywhere in the window, regardless of order or session (View, then View and Add to Cart, then all three). Measured View to Add to Cart, Add to Cart to Purchase, and View to Purchase conversion rates.
 
 #### 4. Pre Cart Browse Depth
 Counted distinct products viewed strictly before a visitor's first Add to Cart (or across all views if they never added to cart), grouped into four tiers (1, 2, 3-5, and 6+ items), and estimated Add to Cart rates with 95% Wilson confidence intervals.
 
 #### 5. Retention & Weekly Cohort Analysis
-Tracked personal Days 1 to 7 return for visitors with a full 7 day follow up window (first seen on or before 2015-09-10) alongside periodic Monday to Sunday weekly cohorts for Weeks 0 to 4. Calculated weighted retention as Total Returning Visitors divided by Total Eligible Cohort Visitors, leaving out incomplete follow up weeks and partial boundary weeks from averages.
+Tracked personal Days 1 to 7 return for visitors with a full 7 day follow up window (first seen on or before 2015-09-10) alongside periodic Monday to Sunday UTC weekly cohorts for Weeks 0 to 4, counting any logged event as returning. Calculated weighted retention as Total Active Visitors divided by Total Eligible Cohort Visitors, leaving out incomplete follow up weeks and partial boundary weeks from averages.
 
 #### 6. First Session Behavior vs. 7 Day Return
-Compared visitors who added to cart in Session 1 against those who did not using a two proportion z test, then fit a multivariable logistic regression across the 1,342,742 visitors who viewed at least 1 product to separate the links for browse depth, Add to Cart, and Purchase when evaluated together.
+Compared visitors who added to cart in Session 1 against those who did not using a two proportion z test, then fit a multivariable logistic regression across the 1,342,742 eligible visitors who viewed at least 1 product in Session 1 to separate the links for browse depth, Add to Cart, and Purchase when evaluated together.
 
 #### 7. A/B Test Design
-Used the baseline View to Add to Cart conversion rate and average daily viewing traffic to size a 50/50 experiment for a 10% relative lift.
+Used the baseline View to Add to Cart conversion rate and average daily viewing traffic to size a 50/50 experiment for a 10% relative lift (5% significance, 80% power).
 
 
 ## Key Insights
@@ -81,15 +65,16 @@ These recommendations are testable hypotheses based on observed patterns rather 
 
 ## Dashboard
 
-The four view Tableau Public dashboard brings together the core funnel, pre cart browse depth, weekly cohort retention heatmap, first session return comparisons, and the A/B test recommendation on one screen.
+The four view Tableau Public dashboard brings together the core funnel, pre cart browse depth, weekly cohort retention heatmap, and the first session return comparisons.
 
 [Interactive Dashboard on Tableau](https://public.tableau.com/views/RetailRocketProductAnalytics/RetailRocketDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
 
 ![Dashboard Overview](docs/dashboard_overview.png)
 
+
 ## Key Metrics
 
-| Metric | Value | Scope |
+| Metric | Value | Scope / Notes |
 | :--- | ---: | :--- |
 | Product View Visitors | 1,404,062 | Closed funnel (139 day window) |
 | Add to Cart Visitors | 34,311 | Closed funnel (139 day window) |
@@ -100,6 +85,22 @@ The four view Tableau Public dashboard brings together the core funnel, pre cart
 | Days 1 to 7 Return Rate | 5.84% | 78,630 of 1,346,360 eligible visitors |
 | Week 1 Cohort Retention | 3.27% | 18 full Monday to Sunday cohorts |
 | Week 4 Cohort Retention | 0.97% | 15 full Monday to Sunday cohorts |
+
+## Dataset
+
+This project uses the [RetailRocket recommender system](https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset) from Kaggle, covering historical e-commerce interactions from **2015-05-03** to **2015-09-18** UTC (2,756,101 raw events across 1,407,580 anonymous visitors).
+
+The analysis focuses on `events.csv` and three event types:
+* **Product View:** Viewing a product page.
+* **Add to Cart:** Adding a product to the shopping cart.
+* **Purchase:** Completing a transaction.
+
+## Tools & Technologies
+
+* **SQL (DuckDB):** Data cleaning (deduplication and outlier filtering), 30 minute sessionization, funnel construction, browse depth counting, retention and weekly cohort tables, first session feature joins.
+* **Python (`pandas`, `numpy`, `statsmodels`, `matplotlib`, `seaborn`):** Wilson confidence intervals, two proportion z test, multivariable logistic regression with sensitivity checks, statistical and cohort visuals (error bar charts, retention heatmap, odds ratio forest plot), and A/B test sample size calculations.
+* **Tableau Public:** Dashboard and executive summary visualization.
+
 
 ## Documentation
 

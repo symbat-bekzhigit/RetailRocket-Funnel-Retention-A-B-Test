@@ -67,7 +67,7 @@ These recommendations are testable hypotheses based on observed patterns rather 
 
 The four view Tableau Public dashboard brings together the core funnel, pre cart browse depth, weekly cohort retention heatmap, and the first session return comparisons.
 
-[Interactive Dashboard on Tableau](https://public.tableau.com/views/RetailRocketProductAnalytics/RetailRocketDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+[Interactive Dashboard on Tableau](https://public.tableau.com/views/RetailRocketProductAnalytics/RetailRocketDashboard?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
 
 ![Dashboard Overview](docs/dashboard_overview.png)
 

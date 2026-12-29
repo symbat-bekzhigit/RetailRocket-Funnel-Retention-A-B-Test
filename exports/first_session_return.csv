@@ -1,0 +1,8 @@
+segment_type,segment_order,segment_label,visitors,pct_of_visitors,returned,pct_of_returners,return_7d_pct
+Session 1 Cart Status,1,No cart in S1,1317834,97.88,74638,94.92,5.66
+Session 1 Cart Status,2,Cart in S1,28526,2.12,3992,5.08,13.99
+Session 1 Items Viewed,1,0 (no view),3618,0.27,223,0.28,6.16
+Session 1 Items Viewed,2,1,1162349,86.33,59035,75.08,5.08
+Session 1 Items Viewed,3,2,117807,8.75,10358,13.17,8.79
+Session 1 Items Viewed,4,3-5,51416,3.82,6674,8.49,12.98
+Session 1 Items Viewed,5,6+,11170,0.83,2340,2.98,20.95

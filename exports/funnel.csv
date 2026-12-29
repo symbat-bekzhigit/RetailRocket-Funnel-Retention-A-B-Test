@@ -1,0 +1,4 @@
+stage_order,stage,visitors,absolute_dropoff,step_conversion_pct,step_dropoff_pct,cumulative_conversion_pct
+1,View,1404062,,,,100.0
+2,Add to Cart,34311,1369751,2.44,97.56,2.44
+3,Transaction,10152,24159,29.59,70.41,0.72

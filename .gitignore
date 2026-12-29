@@ -1,0 +1,31 @@
+# Raw data and local DuckDB database (reproducible via notebooks)
+data/
+*.duckdb
+*.duckdb.wal
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Tableau temporary and extract files
+*.twb.bak
+~*.twb*
+*.tde
+*.hyper
+*.twbx
